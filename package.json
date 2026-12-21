@@ -1,0 +1,17 @@
+{
+  "name": "tupfiyat-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TüpFiyat - Tüm tüp markaları karşılaştırma, WhatsApp sipariş ve bayi paneli",
+  "scripts": {
+    "cap:add": "npx cap add android",
+    "cap:sync": "npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/cli": "^6.1.2"
+  }
+}
