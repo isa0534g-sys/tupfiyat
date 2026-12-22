@@ -1,0 +1,129 @@
+{
+  "updatedAt": "21.12.2026",
+  "city": "Kütahya",
+  "note": "Bu dosyayı GitHub'da güncelleyerek APK yenilemeden uygulamanın fiyatlarını güncelleyebilirsiniz.",
+  "gas": {
+    "ipragaz": {
+      "kg2": 410,
+      "kg12": 1820,
+      "kg24": 3640,
+      "kg45": 7000,
+      "propan": 7570
+    },
+    "aygaz": {
+      "kg2": 418,
+      "kg12": 1825,
+      "kg24": 3650,
+      "kg45": 6900,
+      "propan": 7600
+    },
+    "asgaz": {
+      "kg2": 400,
+      "kg12": 1830,
+      "kg24": 3680,
+      "kg45": 6975,
+      "propan": 7545
+    },
+    "habas": {
+      "kg2": 400,
+      "kg12": 1830,
+      "kg24": 3680,
+      "kg45": 6975,
+      "propan": 7545
+    },
+    "likitgaz": {
+      "kg2": 400,
+      "kg12": 1830,
+      "kg24": 3696,
+      "kg45": 7182,
+      "propan": 7475
+    },
+    "pegagaz": {
+      "kg2": 400,
+      "kg12": 1830,
+      "kg24": 3680,
+      "kg45": 6975,
+      "propan": 7545
+    },
+    "ergaz": {
+      "kg2": 400,
+      "kg12": 1855,
+      "kg24": 3710,
+      "kg45": 6965,
+      "propan": 7470
+    }
+  },
+  "water": {
+    "erikli": {
+      "su_19l": {
+        "price": 229,
+        "label": "229,00 TL"
+      }
+    },
+    "abant": {
+      "su_19l": {
+        "price": 228,
+        "label": "228,00 TL"
+      },
+      "su_cam": {
+        "price": 245,
+        "label": "245,00 TL"
+      }
+    },
+    "saka": {
+      "su_19l": {
+        "price": 222,
+        "label": "222,00 TL"
+      }
+    },
+    "hayat": {
+      "su_19l": {
+        "price": 205,
+        "label": "195 – 215 TL",
+        "isEstimate": true
+      }
+    },
+    "hamidiye": {
+      "su_19l": {
+        "price": 170,
+        "label": "170,00 TL"
+      },
+      "su_cam": {
+        "price": 200,
+        "label": "200,00 TL"
+      }
+    },
+    "buzdagi": {
+      "su_19l": {
+        "price": 140,
+        "label": "140,00 TL"
+      }
+    },
+    "sirma": {
+      "su_19l": {
+        "price": 100,
+        "label": "100 – 200 TL",
+        "isEstimate": true
+      },
+      "su_cam": {
+        "price": 150,
+        "label": "150,00 TL"
+      }
+    },
+    "kizilay": {
+      "su_19l": {
+        "price": 120,
+        "label": "120,00 TL"
+      }
+    },
+    "pinar": {
+      "su_19l": {
+        "price": 180,
+        "label": "150 – 210 TL",
+        "isEstimate": true
+      }
+    }
+  },
+  "featuredDealers": [],
+  "featuredDealersNote": "Abonelik onaylandığında bayileri bu diziye ekleyin: { name, district, phone, brands, plan, monthlyTL }"
+}
