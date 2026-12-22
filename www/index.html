@@ -60,9 +60,12 @@
           <span class="hidden sm:inline">Güncelle</span>
           <span id="priceDateBadge" class="text-[10px] font-bold text-emerald-700">21.12.2026</span>
         </button>
-        <div class="hidden md:flex items-center gap-1.5 rounded-full border border-stone-200 bg-stone-50 px-3 py-1.5 text-xs font-semibold text-stone-700">
-          <i data-lucide="map-pin" class="h-3.5 w-3.5 text-accent"></i>
-          <span>Kütahya</span>
+        <div class="flex items-center gap-1 rounded-full border border-stone-200 bg-stone-50 pl-2 pr-1 py-1 text-xs font-semibold text-navy">
+          <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 shrink-0 text-accent" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          <select id="headerCitySelect" aria-label="İl Seçin" class="max-w-[92px] sm:max-w-[130px] bg-transparent pr-1 text-xs font-bold text-navy outline-none cursor-pointer"></select>
+          <button type="button" id="headerLocateBtn" title="Konumumdan ilimi bul" aria-label="Konumumdan ilimi bul" class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white text-accent shadow-sm hover:bg-orange-50">
+            <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+          </button>
         </div>
         <button type="button" id="headerCartBtn" class="relative flex items-center gap-2 rounded-full bg-navy px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-slate-800 sm:px-4">
           <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
@@ -108,7 +111,7 @@
           <div class="p-6 sm:p-8 md:col-span-7">
             <div class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 ring-1 ring-emerald-200">
               <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
-              Kütahya Güncel · 21 Aralık 2026
+              <span id="heroCityLabel">Türkiye (81 İl)</span> Güncel · 21 Aralık 2026
             </div>
             <h1 class="mt-3 text-2xl font-extrabold tracking-tight text-navy sm:text-3xl">
               En uygun tüpü seç, kapına iste
@@ -172,7 +175,7 @@
         </div>
         <div class="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold uppercase tracking-wide text-stone-500">Kütahya Ortalaması</span>
+            <span id="kpiCityAvgLabel" class="text-xs font-semibold uppercase tracking-wide text-stone-500">Türkiye Ortalaması</span>
             <i data-lucide="scale" class="h-4 w-4 text-slate-500"></i>
           </div>
           <div id="kpiAvgPrice" class="mt-2 text-2xl font-extrabold text-navy">—</div>
@@ -196,7 +199,7 @@
       <div class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
         <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-base font-bold text-navy">Kütahya Fiyat Karşılaştırması (<span id="chartSizeTitle">12 KG</span>)</h2>
+            <h2 class="text-base font-bold text-navy"><span id="chartCityTitle">Türkiye</span> Fiyat Karşılaştırması (<span id="chartSizeTitle">12 KG</span>)</h2>
             <p class="text-xs text-stone-500">En ucuz marka yeşil renkle gösterilir. Fiyatlar KDV dahil, depozito hariçtir.</p>
           </div>
           <span class="rounded-full bg-stone-100 px-3 py-1 text-xs font-semibold text-stone-600">EPDK / Akaryakit.org</span>
@@ -209,7 +212,7 @@
       <div class="flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-xs leading-relaxed text-amber-900">
         <i data-lucide="info" class="mt-0.5 h-4 w-4 shrink-0 text-amber-600"></i>
         <div>
-          <strong>Bilgi:</strong> Fiyatlar 21.12.2026 tarihli Kütahya EPDK / Akaryakit.org tavan/referans satış fiyatlarıdır (depozito hariç). Aygaz resmi Kütahya sayfasında 12 kg Gri Ev Tüpü için 03.12.2026 tarihli tavan fiyat <strong>1.820 TL</strong> ve depozito <strong>400 TL</strong> olarak belirtilmiştir.
+          <strong>Bilgi:</strong> Fiyatlar 21.12.2026 tarihli 81 il EPDK / Akaryakit.org tavan/referans satış fiyatlarıdır (depozito hariç). Aygaz resmi Kütahya sayfasında 12 kg Gri Ev Tüpü için 03.12.2026 tarihli tavan fiyat <strong>1.820 TL</strong> ve depozito <strong>400 TL</strong> olarak belirtilmiştir.
         </div>
       </div>
     </section>
@@ -252,7 +255,7 @@
       <div class="flex items-start gap-3 rounded-2xl border border-sky-200 bg-sky-50 p-4 text-xs leading-relaxed text-sky-900">
         <i data-lucide="info" class="mt-0.5 h-4 w-4 shrink-0 text-sky-600"></i>
         <div>
-          <strong>2026 Su Fiyatları Notu:</strong> Gösterilen su fiyatları 2026 Türkiye çevrimiçi / piyasa referans tarifeleridir (Gıda Bülteni 9 Eyl 2026, SuArıza 18 Ekm 2026, Su İste 21 Ara 2026). Kütahya mahalle bayilerine göre küçük farklılıklar veya depozito farkı olabilir. <strong>WhatsApp ile Sipariş Ver</strong> diyerek net tutarı teyit edebilirsiniz.
+          <strong>2026 Su Fiyatları Notu:</strong> Gösterilen su fiyatları 2026 Türkiye çevrimiçi / piyasa referans tarifeleridir (Gıda Bülteni 9 Eyl 2026, SuArıza 18 Ekm 2026, Su İste 21 Ara 2026). Bulunduğunuz ildeki yerel bayilere göre küçük farklılıklar veya depozito farkı olabilir. <strong>WhatsApp ile Sipariş Ver</strong> diyerek net tutarı teyit edebilirsiniz.
         </div>
       </div>
     </section>
@@ -262,7 +265,7 @@
       <div class="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:p-5">
         <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 class="text-lg font-bold text-navy">Kütahya Tüm Markalar Tüp Tarifesi</h2>
+            <h2 class="text-lg font-bold text-navy"><span id="matrixCityTitle">Türkiye</span> Tüm Markalar Tüp Tarifesi</h2>
             <p class="text-xs text-stone-500">En ucuz fiyat yeşil vurgulanır. Herhangi bir fiyata tıklayarak doğrudan sepete ekleyebilirsiniz.</p>
           </div>
           <button type="button" id="exportCsvBtn" class="inline-flex items-center gap-2 rounded-xl border border-stone-200 bg-stone-50 px-3.5 py-2 text-xs font-semibold text-navy transition hover:bg-stone-100">
@@ -299,7 +302,7 @@
               <input id="citySearchInput" type="text" placeholder="İl ara..." class="w-full rounded-xl border border-stone-200 bg-stone-50 py-2 pl-9 pr-3 text-sm text-navy outline-none focus:border-accent sm:w-48">
             </div>
             <select id="citySortSelect" class="rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-sm font-medium text-navy outline-none focus:border-accent">
-              <option value="kutahya-first">Kütahya Önce (A–Z)</option>
+              <option value="selected-first">Seçili İl Önce (A–Z)</option>
               <option value="12kg-asc">12 KG En Ucuz</option>
               <option value="12kg-desc">12 KG En Pahalı</option>
               <option value="name-asc">İl Adı (A–Z)</option>
@@ -361,22 +364,8 @@
               </div>
 
               <div>
-                <label for="districtSelect" class="mb-1 block text-xs font-semibold text-stone-600">İlçe (Kütahya)</label>
-                <select id="districtSelect" class="w-full rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-sm text-navy outline-none focus:border-accent">
-                  <option value="Merkez">Kütahya Merkez</option>
-                  <option value="Tavşanlı">Tavşanlı</option>
-                  <option value="Simav">Simav</option>
-                  <option value="Gediz">Gediz</option>
-                  <option value="Emet">Emet</option>
-                  <option value="Altıntaş">Altıntaş</option>
-                  <option value="Domaniç">Domaniç</option>
-                  <option value="Hisarcık">Hisarcık</option>
-                  <option value="Pazarlar">Pazarlar</option>
-                  <option value="Şaphane">Şaphane</option>
-                  <option value="Aslanapa">Aslanapa</option>
-                  <option value="Çavdarhisar">Çavdarhisar</option>
-                  <option value="Dumlupınar">Dumlupınar</option>
-                </select>
+                <label for="districtSelect" class="mb-1 block text-xs font-semibold text-stone-600">İl / İlçe (Otomatik doldurulur)</label>
+              <input id="districtSelect" type="text" placeholder="Örn: Kadıköy, Karşıyaka, Çankaya..." class="w-full rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-sm text-navy outline-none focus:border-accent">
               </div>
 
               <div>
@@ -509,7 +498,7 @@
         </div>
 
         <div id="mapStatusBar" class="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-stone-200 bg-stone-50 px-3.5 py-2 text-xs text-stone-700">
-          <span id="mapStatusText">Seçili konum: <strong>Kütahya Merkez</strong> (39.4242, 29.9833)</span>
+          <span id="mapStatusText">Seçili konum: <strong>Türkiye Geneli</strong></span>
           <a id="mapOpenExternal" href="https://www.google.com/maps?q=39.4242,29.9833" target="_blank" rel="noopener noreferrer" class="font-semibold text-accent hover:underline">Google Haritalar'da Aç →</a>
         </div>
 
@@ -569,7 +558,7 @@
           <div id="modalBadge" class="flex h-10 w-10 items-center justify-center rounded-xl bg-white/20 text-sm font-extrabold"></div>
           <div>
             <h3 id="modalTitle" class="text-lg font-extrabold leading-tight"></h3>
-            <p class="text-xs text-white/80">Kütahya · Güncel Tarife (21.12.2026)</p>
+            <p id="modalCitySubtitle" class="text-xs text-white/80">Türkiye · Güncel Tarife (21.12.2026)</p>
           </div>
         </div>
         <button type="button" id="closeModalBtn" onclick="var m=document.getElementById('brandModal');if(m){m.classList.add('hidden');m.classList.remove('flex');}" aria-label="Kapat" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/15 text-white active:bg-white/30 hover:bg-white/25 cursor-pointer">
@@ -746,6 +735,117 @@
       ['DÜZCE', 400, 1830, 3680, 6975, 7545]
     ];
 
+    
+    const CITY_COORDS = {
+      'ADANA':[37.0,35.32],'ADIYAMAN':[37.76,38.28],'AFYONKARAHİSAR':[38.76,30.54],'AĞRI':[39.72,43.05],
+      'AMASYA':[40.65,35.83],'ANKARA':[39.93,32.86],'ANTALYA':[36.89,30.71],'ARTVİN':[41.18,41.82],
+      'AYDIN':[37.84,27.84],'BALIKESİR':[39.65,27.88],'BİLECİK':[40.14,29.98],'BİNGÖL':[38.88,40.5],
+      'BİTLİS':[38.4,42.11],'BOLU':[40.74,31.61],'BURDUR':[37.72,30.29],'BURSA':[40.19,29.06],
+      'ÇANAKKALE':[40.15,26.41],'ÇANKIRI':[40.6,33.61],'ÇORUM':[40.55,34.96],'DENİZLİ':[37.78,29.09],
+      'DİYARBAKIR':[37.91,40.23],'EDİRNE':[41.68,26.56],'ELAZIĞ':[38.68,39.22],'ERZİNCAN':[39.75,39.49],
+      'ERZURUM':[39.9,41.27],'ESKİŞEHİR':[39.78,30.52],'GAZİANTEP':[37.07,37.38],'GİRESUN':[40.91,38.39],
+      'GÜMÜŞHANE':[40.46,39.48],'HAKKARİ':[37.57,43.74],'HATAY':[36.2,36.16],'ISPARTA':[37.76,30.55],
+      'MERSİN':[36.81,34.64],'İSTANBUL':[41.01,28.98],'İZMİR':[38.42,27.14],'KARS':[40.6,43.1],
+      'KASTAMONU':[41.39,33.78],'KAYSERİ':[38.73,35.48],'KIRKLARELİ':[41.73,27.22],'KIRŞEHİR':[39.15,34.16],
+      'KOCAELİ':[40.85,29.88],'KONYA':[37.87,32.48],'KÜTAHYA':[39.42,29.98],'MALATYA':[38.35,38.31],
+      'MANİSA':[38.62,27.43],'KAHRAMANMARAŞ':[37.58,36.93],'MARDİN':[37.31,40.74],'MUĞLA':[37.22,28.36],
+      'MUŞ':[38.73,41.49],'NEVŞEHİR':[38.62,34.71],'NİĞDE':[37.97,34.68],'ORDU':[40.98,37.88],
+      'RİZE':[41.02,40.52],'SAKARYA':[40.76,30.4],'SAMSUN':[41.29,36.33],'SİİRT':[37.93,41.94],
+      'SİNOP':[42.03,35.15],'SİVAS':[39.75,37.02],'TEKİRDAĞ':[40.98,27.51],'TOKAT':[40.31,36.55],
+      'TRABZON':[41.0,39.72],'TUNCELİ':[39.11,39.55],'ŞANLIURFA':[37.16,38.79],'UŞAK':[38.68,29.41],
+      'VAN':[38.5,43.4],'YOZGAT':[39.82,34.81],'ZONGULDAK':[41.45,31.79],'AKSARAY':[38.37,34.03],
+      'BAYBURT':[40.26,40.23],'KARAMAN':[37.18,33.22],'KIRIKKALE':[39.85,33.51],'BATMAN':[37.88,41.13],
+      'ŞIRNAK':[37.52,42.46],'BARTIN':[41.63,32.34],'ARDAHAN':[41.11,42.7],'IĞDIR':[39.92,44.04],
+      'YALOVA':[40.65,29.27],'KARABÜK':[41.2,32.62],'KİLİS':[36.72,37.12],'OSMANİYE':[37.07,36.25],
+      'DÜZCE':[40.84,31.16]
+    };
+    const BASE_REF = { kg2: 400, kg12: 1830, kg24: 3680, kg45: 6975, propan: 7545 };
+    const BASE_BRAND_PRICES = {};
+    BRANDS.forEach(b => { BASE_BRAND_PRICES[b.id] = { ...b.prices }; });
+
+    function titleCaseTr(str) {
+      if (!str || str === 'TÜRKİYE') return 'Türkiye';
+      return str.toLocaleLowerCase('tr-TR').replace(/(^|\s|\-|\/)(.)/g, (m, p1, p2) => p1 + p2.toLocaleUpperCase('tr-TR'));
+    }
+
+    function findNearestCity(lat, lng) {
+      let best = 'TÜRKİYE', bestD = Infinity;
+      Object.keys(CITY_COORDS).forEach(name => {
+        const [clat, clng] = CITY_COORDS[name];
+        const d = (clat - lat) * (clat - lat) + (clng - lng) * (clng - lng);
+        if (d < bestD) { bestD = d; best = name; }
+      });
+      return best;
+    }
+
+    function applySelectedCity(cityName, moveMap = true, silent = false) {
+      const valid = cityName === 'TÜRKİYE' || CITIES.some(c => c[0] === cityName);
+      state.selectedCity = valid ? cityName : 'TÜRKİYE';
+      saveJson('tupsu_city', state.selectedCity);
+
+      const disp = titleCaseTr(state.selectedCity);
+      const cityRow = CITIES.find(c => c[0] === state.selectedCity);
+      // Adjust brand prices by the delta between the selected city row and the base reference (21.12.2026)
+      const refVals = cityRow
+        ? { kg2: cityRow[1], kg12: cityRow[2], kg24: cityRow[3], kg45: cityRow[4], propan: cityRow[5] }
+        : {
+            kg2: Math.round(CITIES.reduce((s, r) => s + r[1], 0) / CITIES.length * 100) / 100,
+            kg12: Math.round(CITIES.reduce((s, r) => s + r[2], 0) / CITIES.length * 100) / 100,
+            kg24: Math.round(CITIES.reduce((s, r) => s + r[3], 0) / CITIES.length * 100) / 100,
+            kg45: Math.round(CITIES.reduce((s, r) => s + r[4], 0) / CITIES.length * 100) / 100,
+            propan: Math.round(CITIES.reduce((s, r) => s + r[5], 0) / CITIES.length * 100) / 100
+          };
+      BRANDS.forEach(b => {
+        const base = BASE_BRAND_PRICES[b.id];
+        Object.keys(base).forEach(k => {
+          b.prices[k] = Math.round((base[k] + (refVals[k] - BASE_REF[k])) * 100) / 100;
+        });
+      });
+
+      // Update UI labels
+      const sel = document.getElementById('headerCitySelect');
+      if (sel && sel.value !== state.selectedCity) sel.value = state.selectedCity;
+      const setTxt = (id, t) => { const e = document.getElementById(id); if (e) e.textContent = t; };
+      setTxt('heroCityLabel', state.selectedCity === 'TÜRKİYE' ? 'Türkiye (81 İl)' : disp);
+      setTxt('kpiCityAvgLabel', disp + ' Ortalaması');
+      setTxt('chartCityTitle', disp);
+      setTxt('matrixCityTitle', disp);
+      setTxt('modalCitySubtitle', disp + ' · Güncel Tarife (21.12.2026)');
+
+      if (moveMap) {
+        if (state.selectedCity !== 'TÜRKİYE' && CITY_COORDS[state.selectedCity]) {
+          const [lat, lng] = CITY_COORDS[state.selectedCity];
+          state.userLoc = { lat, lng, label: disp, custom: false };
+          saveJson('tupsu_loc', state.userLoc);
+          if (mapInstance && mapMarker) {
+            mapInstance.setView([lat, lng], 12);
+            mapMarker.setLatLng([lat, lng]).bindPopup(disp);
+          }
+        } else {
+          state.userLoc = { lat: 39.0, lng: 35.0, label: 'Türkiye Geneli', custom: false };
+          saveJson('tupsu_loc', state.userLoc);
+          if (mapInstance && mapMarker) {
+            mapInstance.setView([39.0, 35.0], 6);
+            mapMarker.setLatLng([39.0, 35.0]).bindPopup('Türkiye Geneli');
+          }
+        }
+        updateMapStatus();
+      }
+
+      renderGas(); renderWater(); renderMatrixTable(); renderCities(); renderCart(); renderHotlines(); renderFeaturedDealers();
+      if (!silent) showToast(state.selectedCity === 'TÜRKİYE' ? 'Tüm Türkiye fiyatları gösteriliyor' : `${disp} fiyatları yüklendi`);
+    }
+
+    function populateCitySelector() {
+      const sel = document.getElementById('headerCitySelect');
+      if (!sel) return;
+      const sorted = [...CITIES].map(c => c[0]).sort((a, b) => a.localeCompare(b, 'tr'));
+      sel.innerHTML = `<option value="TÜRKİYE">Tüm Türkiye</option>` +
+        sorted.map(name => `<option value="${name}">${titleCaseTr(name)}</option>`).join('');
+      sel.value = state.selectedCity;
+      sel.addEventListener('change', () => applySelectedCity(sel.value, true, false));
+    }
+
     function loadJson(key, fallback) {
       try {
         const raw = localStorage.getItem(key);
@@ -766,14 +866,15 @@
       favOnly: false,
       favorites: loadJson('tupsu_favs', []),
       citySearch: '',
-      citySort: 'kutahya-first',
+      citySort: 'selected-first',
+      selectedCity: loadJson('tupsu_city', 'TÜRKİYE'),
       cart: [],
       includeDeposit: false,
       orders: loadJson('tupsu_orders', []),
       selectedWaterBrand: 'erikli',
       paymentMethod: 'Kapıda Nakit',
       priceDate: '21.12.2026',
-      userLoc: loadJson('tupsu_loc', { lat: 39.4242, lng: 29.9833, label: 'Kütahya Merkez', custom: false })
+      userLoc: loadJson('tupsu_loc', { lat: 39.0, lng: 35.0, label: 'Türkiye Geneli', custom: false })
     };
     const LIVE_PRICES_URL = 'https://isa0534g-sys.github.io/tupfiyat/prices.json';
     let mapInstance = null;
@@ -1169,7 +1270,7 @@
         const pInfo = (wb.prices && wb.prices[w.id]) || { price: 0, label: 'Sorulacak' };
         const prodName = pInfo.nameOverride || w.name;
         const pTxt = pInfo.price > 0 ? ` (2026 referans: ${pInfo.label})` : '';
-        openWhatsApp(`Merhaba, Kütahya eve teslim ${wb.name} ${prodName}${pTxt} güncel fiyatı ve teslimat süresini öğrenebilir miyim?`, '');
+        openWhatsApp(`Merhaba, ${titleCaseTr(state.selectedCity)} eve teslim ${wb.name} ${prodName}${pTxt} güncel fiyatı ve teslimat süresini öğrenebilir miyim?`, '');
       }));
       try { if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons(); } catch (e) {}
     }
@@ -1239,13 +1340,13 @@
     function renderCities() {
       const q = state.citySearch.trim().toLocaleLowerCase('tr-TR');
       let list = CITIES.filter(c => !q || c[0].toLocaleLowerCase('tr-TR').includes(q));
-      if (state.citySort === 'kutahya-first') list.sort((a, b) => a[0] === 'KÜTAHYA' ? -1 : b[0] === 'KÜTAHYA' ? 1 : a[0].localeCompare(b[0], 'tr'));
+      if (state.citySort === 'selected-first') list.sort((a, b) => a[0] === state.selectedCity ? -1 : b[0] === state.selectedCity ? 1 : a[0].localeCompare(b[0], 'tr'));
       else if (state.citySort === '12kg-asc') list.sort((a, b) => a[2] - b[2] || a[0].localeCompare(b[0], 'tr'));
       else if (state.citySort === '12kg-desc') list.sort((a, b) => b[2] - a[2] || a[0].localeCompare(b[0], 'tr'));
       else list.sort((a, b) => a[0].localeCompare(b[0], 'tr'));
 
       document.getElementById('citiesTableBody').innerHTML = list.map(c => {
-        const isKut = c[0] === 'KÜTAHYA';
+        const isKut = c[0] === state.selectedCity;
         return `
           <tr class="${isKut ? 'bg-orange-50/80 font-semibold' : 'hover:bg-stone-50'}">
             <td class="px-4 py-2.5 text-navy">${c[0]} ${isKut ? '<span class="ml-1 rounded-full bg-accent px-2 py-0.5 text-[10px] font-bold text-white">KONUMUNUZ</span>' : ''}</td>
@@ -1370,7 +1471,8 @@
       });
       const incDep = customOrder ? customOrder.includeDeposit : state.includeDeposit;
 
-      const lines = ['Merhaba, eve sipariş vermek istiyorum:', `Konum: Kütahya / ${district}`];
+      const cityLabel = titleCaseTr(customOrder && customOrder.city ? customOrder.city : state.selectedCity);
+      const lines = ['Merhaba, eve sipariş vermek istiyorum:', `Konum: ${district ? cityLabel + ' / ' + district : cityLabel}`];
       if (name) lines.push(`Ad Soyad: ${name}${phone ? ' (' + phone + ')' : ''}`);
       if (address) lines.push(`Adres: ${address}`);
       if (state.userLoc && state.userLoc.custom) lines.push(`Konum Pin: https://www.google.com/maps?q=${state.userLoc.lat.toFixed(5)},${state.userLoc.lng.toFixed(5)}`);
@@ -1408,7 +1510,8 @@
       const order = {
         id: 'S-' + (100 + state.orders.length + 1),
         date: now.toLocaleString('tr-TR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
-        district: document.getElementById('districtSelect').value,
+        city: state.selectedCity,
+        district: document.getElementById('districtSelect').value.trim(),
         name: document.getElementById('customerNameInput').value.trim(),
         phone: document.getElementById('customerPhoneInput').value.trim(),
         address: document.getElementById('customerAddressInput').value.trim(),
@@ -1435,7 +1538,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-stone-200 bg-stone-50 p-3 text-xs">
           <div>
             <div class="font-bold text-navy">${o.items.map(i => `${i.name}${i.isWater ? '' : ' ' + i.sizeLabel} x${i.qty}`).join(', ')}</div>
-            <div class="text-stone-500">${o.date} · Kütahya / ${o.district}</div>
+            <div class="text-stone-500">${o.date} · ${titleCaseTr(o.city || 'TÜRKİYE')}${o.district ? ' / ' + o.district : ''}</div>
           </div>
           <div class="flex gap-1.5">
             <button type="button" data-reorder="${idx}" class="reorder-btn rounded-lg border border-stone-200 bg-white px-2.5 py-1.5 font-semibold text-navy hover:bg-stone-100">Tekrar Ekle</button>
@@ -1490,7 +1593,7 @@
       const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url; a.download = 'tup-fiyatlari-kutahya-2026-12-21.csv';
+      a.href = url; a.download = `tup-fiyatlari-${state.selectedCity.toLowerCase().replace(/[^a-z0-9]/g,'') || 'turkiye'}-2026-12-21.csv`;
       document.body.appendChild(a); a.click(); document.body.removeChild(a);
       URL.revokeObjectURL(url);
       showToast('CSV indirildi');
@@ -1512,7 +1615,7 @@
       if (!el || typeof L === 'undefined') return;
       const { lat, lng, label } = state.userLoc;
       if (!mapInstance) {
-        mapInstance = L.map('kutahyaMap').setView([lat, lng], 13);
+        mapInstance = L.map('kutahyaMap').setView([lat, lng], state.selectedCity === 'TÜRKİYE' && !state.userLoc.custom ? 6 : 12);
         L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
           attribution: 'Tiles &copy; Esri',
           maxZoom: 19
@@ -1538,14 +1641,17 @@
       navigator.geolocation.getCurrentPosition(pos => {
         const lat = pos.coords.latitude;
         const lng = pos.coords.longitude;
-        state.userLoc = { lat, lng, label: 'Canlı GPS Konumunuz', custom: true };
+        const nearest = findNearestCity(lat, lng);
+        const nearestDisp = titleCaseTr(nearest);
+        state.userLoc = { lat, lng, label: nearestDisp + ' (GPS Konumunuz)', custom: true };
         saveJson('tupsu_loc', state.userLoc);
+        applySelectedCity(nearest, false, true);
         updateMapStatus();
         if (mapInstance && mapMarker) {
-          mapInstance.setView([lat, lng], 15);
-          mapMarker.setLatLng([lat, lng]).bindPopup('Canlı GPS Konumunuz').openPopup();
+          mapInstance.setView([lat, lng], 14);
+          mapMarker.setLatLng([lat, lng]).bindPopup(nearestDisp + ' (Canlı GPS)').openPopup();
         }
-        showToast('Konumunuz bulundu!');
+        showToast(`Konumunuz bulundu: ${nearestDisp}`);
       }, () => {
         showToast('Konum izni verilmedi. Haritadan elle seçebilirsiniz.');
       }, { enableHighAccuracy: true, timeout: 8000 });
@@ -1657,7 +1763,8 @@
     function renderFeaturedDealers() {
       const box = document.getElementById('featuredDealersContainer');
       if (!box) return;
-      const list = featuredDealersState.list || [];
+      const rawList = featuredDealersState.list || [];
+      const list = state.selectedCity === 'TÜRKİYE' ? rawList : rawList.filter(d => !d.district || d.district.toLocaleUpperCase('tr-TR').includes(state.selectedCity) || d.district.toLocaleUpperCase('tr-TR').includes('TÜRKİYE'));
       if (!list.length) {
         box.classList.add('hidden');
         box.innerHTML = '';
@@ -1678,7 +1785,7 @@
               <div class="flex items-center justify-between gap-2 rounded-xl border border-amber-200 bg-white p-3">
                 <div>
                   <div class="text-sm font-bold text-navy">${d.name}</div>
-                  <div class="text-[11px] text-stone-500">${d.district || 'Kütahya'} · ${d.brands || ''}</div>
+                  <div class="text-[11px] text-stone-500">${d.district || 'Türkiye'} · ${d.brands || ''}</div>
                 </div>
                 <a href="https://wa.me/${normalizePhone(d.phone)}?text=${encodeURIComponent('Merhaba, Tüp & Su uygulaması üzerinden sipariş vermek istiyorum.')}" target="_blank" rel="noopener noreferrer" class="inline-flex shrink-0 items-center gap-1 rounded-lg bg-emerald-600 px-2.5 py-1.5 text-[11px] font-bold text-white hover:bg-emerald-700">
                   <i data-lucide="message-circle" class="h-3.5 w-3.5"></i>
@@ -1822,6 +1929,9 @@
     function safeRun(label, fn) {
       try { fn(); } catch (err) { console.error('Init error [' + label + ']:', err); }
     }
+    safeRun('city-select', populateCitySelector);
+    safeRun('city-apply', () => applySelectedCity(state.selectedCity, false, true));
+    (document.getElementById('headerLocateBtn') || {addEventListener:function(){}}).addEventListener('click', locateUser);
     safeRun('size', renderSizeSelector);
     safeRun('gas', renderGas);
     safeRun('water', renderWater);
@@ -1901,7 +2011,7 @@
             </div>
             <div>
               <label for="subDealerDistrict" class="mb-1 block text-xs font-semibold text-stone-600">İl / İlçe</label>
-              <input id="subDealerDistrict" type="text" required value="Kütahya / Merkez" class="w-full rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-sm text-navy outline-none focus:border-accent">
+              <input id="subDealerDistrict" type="text" required value="" placeholder="Örn: İzmir / Karşıyaka" class="w-full rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-sm text-navy outline-none focus:border-accent">
             </div>
             <div>
               <label for="subDealerPhone" class="mb-1 block text-xs font-semibold text-stone-600">WhatsApp Sipariş Hattı</label>

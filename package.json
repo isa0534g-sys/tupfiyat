@@ -1,6 +1,6 @@
 {
   "name": "tupfiyat-app",
-  "version": "3.4.4",
+  "version": "3.6.0",
   "private": true,
   "description": "Tüp & Su — Güncel tüp ve damacana su fiyatları, resmi sipariş hatları ve WhatsApp eve sipariş",
   "scripts": {
