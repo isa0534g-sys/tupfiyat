@@ -1,0 +1,38 @@
+=== GOOGLE PLAY CONSOLE MAGAZA BILGILERI (KOPYALA-YAPISTIR) ===
+
+Uygulama Adi (max 30 karakter):
+Tüp & Su: Fiyat ve Sipariş
+
+Kisa Aciklama (max 80 karakter):
+Tüp ve damacana su fiyatlarını karşılaştır, tek tıkla sipariş ver.
+
+Tam Aciklama:
+Tüp & Su, eviniz için güncel tüp gaz ve damacana su fiyatlarını tek ekranda karşılaştırıp kolayca sipariş verebileceğiniz sade ve hızlı bir rehber uygulamadır.
+
+Öne çıkan özellikler:
+• Kütahya güncel tüp tarifeleri: İpragaz, Aygaz, Asgaz, Habaş, Likitgaz, Pegagaz ve Ergaz (2 KG, 12 KG, 24 KG, 45 KG, Propan).
+• 81 il fiyat tablosu ve karşılaştırma grafiği.
+• Damacana su markaları ve 2026 referans fiyatları: Erikli, Abant, Saka, Hayat, Hamidiye, Buzdağı, Sırma, Kızılay Su, Pınar ve Fuska.
+• Resmi sipariş hatları: Tüp ve su markalarının çağrı merkezlerini tek tıkla arama veya numarayı kopyalama.
+• Harita ve konum: Konumunuzu işaretleyip teslimat pini oluşturma ve yakındaki tüp/su bayilerini Google Haritalar'da açma.
+• Ödeme seçeneği destekli WhatsApp siparişi: Kapıda Nakit (para üstü seçimiyle), Kapıda Kart veya Havale/EFT notuyla hazır sipariş mesajı.
+• Sipariş geçmişi ve favori marka kaydetme (yalnızca kendi cihazınızda saklanır).
+
+Not: Tüp fiyatları 21.12.2026 tarihli EPDK / Akaryakit.org ve Aygaz referans verileridir. Su fiyatları 2026 Türkiye çevrimiçi / piyasa referans tarifeleri olup yerel bayilere göre farklılık gösterebilir.
+
+Kategori:
+Alışveriş (veya Yaşam Tarzı)
+
+Gizlilik Politikasi URL:
+https://isa0534g-sys.github.io/tupfiyat/privacy.html
+
+Ikon Dosyasi:
+playstore-assets/icon-512x512.png (512x512 PNG)
+
+Ozellik Grafigi (Feature Graphic):
+playstore-assets/feature-graphic-1024x500.png (1024x500 PNG)
+
+Veri Guvenligi Formu Ozet Yanitlari:
+- Uygulama kullanici verisi topluyor mu / sunucuya gonderiyor mu? HAYIR (tum favoriler, siparis gecmisi ve secilen teslimat pini yalnizca kullanicinin cihazinda localStorage'da tutulur).
+- Konum izni: Yalnizca kullanici "Konumumu Bul" dugmesine bastiginda harita uzerinde gosterim ve WhatsApp mesajina istege bagli link eklemek icin kullanilir; hicbir sunucuya kaydedilmez.
+- Hesap olusturma / giris gerekiyor mu? HAYIR.

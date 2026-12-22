@@ -1,8 +1,8 @@
 {
   "name": "tupfiyat-app",
-  "version": "1.0.0",
+  "version": "3.4.4",
   "private": true,
-  "description": "TüpFiyat - Tüm tüp markaları karşılaştırma, WhatsApp sipariş ve bayi paneli",
+  "description": "Tüp & Su — Güncel tüp ve damacana su fiyatları, resmi sipariş hatları ve WhatsApp eve sipariş",
   "scripts": {
     "cap:add": "npx cap add android",
     "cap:sync": "npx cap sync android"
