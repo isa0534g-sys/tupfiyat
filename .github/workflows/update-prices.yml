@@ -1,0 +1,36 @@
+name: Fiyat Kontrol (15 dk)
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check-prices:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+
+      - name: prices.json kontrol zamanini guncelle
+        run: |
+          python3 - << 'PY'
+          import json
+          from datetime import datetime, timezone, timedelta
+          tr_now = datetime.now(timezone(timedelta(hours=3)))
+          path = 'www/prices.json'
+          with open(path, 'r', encoding='utf-8') as f:
+              data = json.load(f)
+          data['lastCheckedAt'] = tr_now.strftime('%d.%m.%Y %H:%M')
+          with open(path, 'w', encoding='utf-8') as f:
+              json.dump(data, f, ensure_ascii=False, indent=2)
+          PY
+
+      - name: Degisiklik varsa kaydet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git diff --quiet || (git add www/prices.json && git commit -m "chore: 15 dk fiyat kontrol zamani" && git push)
