@@ -125,5 +125,6 @@
     }
   },
   "featuredDealers": [],
-  "featuredDealersNote": "Abonelik onaylandığında bayileri bu diziye ekleyin: { name, district, phone, brands, plan, monthlyTL }"
+  "featuredDealersNote": "Abonelik onaylandığında bayileri bu diziye ekleyin: { name, district, phone, brands, plan, monthlyTL }",
+  "lastCheckedAt": "22.12.2026 23:20"
 }
