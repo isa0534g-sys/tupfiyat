@@ -31,7 +31,7 @@
     };
   </script>
   <style>
-    body { background-color: #F7F5F0; color: #0F1E36; font-family: 'Inter', system-ui, sans-serif; }
+    html, body { max-width: 100%; overflow-x: hidden; background-color: #F7F5F0; color: #0F1E36; font-family: 'Inter', system-ui, sans-serif; }
     .tab-active { background-color: #0F1E36; color: #FFFFFF; box-shadow: 0 4px 12px rgba(15, 30, 54, 0.16); }
     .card-hover { transition: transform 0.16s ease, box-shadow 0.16s ease; }
     .card-hover:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(15, 30, 54, 0.08); }
@@ -42,41 +42,47 @@
 <body class="min-h-screen antialiased">
 
   <!-- Header -->
-  <header class="sticky top-0 z-30 border-b border-stone-200/80 bg-white/95 backdrop-blur">
-    <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-      <button type="button" id="brandHomeBtn" class="flex items-center gap-2.5 text-left focus:outline-none">
-        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-navy text-white shadow-sm">
-          <svg viewBox="0 0 24 24" class="h-5 w-5 text-orange-400" fill="currentColor" aria-hidden="true"><path d="M12 2c.7 3.2-1 5.4-2.4 7-.9 1-1.6 2.2-1.6 3.5a4 4 0 0 0 8 0c0-1.9-1.1-3.3-2.3-4.6-.4-.4-.7-.9-.9-1.5C15.5 8 18 10.6 18 14a6 6 0 1 1-12 0c0-3.2 2-5.9 3.8-8.1C10.9 4.5 11.7 3.4 12 2z"/></svg>
-        </div>
-        <div>
-          <div class="text-lg font-extrabold tracking-tight text-navy leading-none">Tüp<span class="text-accent">&amp;</span><span class="text-sky-600">Su</span></div>
-          <div class="mt-0.5 text-[11px] font-medium text-stone-500 whitespace-nowrap">Tüp &amp; su eve sipariş</div>
-        </div>
-      </button>
-
-      <div class="flex items-center gap-2 sm:gap-3">
-        <button type="button" id="refreshPricesBtn" class="flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-800 transition hover:bg-emerald-100" title="Güncel fiyatları GitHub üzerinden kontrol et">
-          <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
-          <span class="hidden sm:inline">Güncelle</span>
-          <span id="priceDateBadge" class="text-[10px] font-bold text-emerald-700">21.12.2026</span>
+  <header class="sticky top-0 z-30 w-full border-b border-stone-200/80 bg-white/95 backdrop-blur">
+    <div class="mx-auto max-w-6xl px-3 py-2.5 sm:px-6 sm:py-3">
+      <div class="flex items-center justify-between gap-2">
+        <button type="button" id="brandHomeBtn" class="flex min-w-0 items-center gap-2 text-left focus:outline-none">
+          <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-navy text-white shadow-sm sm:h-10 sm:w-10">
+            <svg viewBox="0 0 24 24" class="h-5 w-5 text-orange-400" fill="currentColor" aria-hidden="true"><path d="M12 2c.7 3.2-1 5.4-2.4 7-.9 1-1.6 2.2-1.6 3.5a4 4 0 0 0 8 0c0-1.9-1.1-3.3-2.3-4.6-.4-.4-.7-.9-.9-1.5C15.5 8 18 10.6 18 14a6 6 0 1 1-12 0c0-3.2 2-5.9 3.8-8.1C10.9 4.5 11.7 3.4 12 2z"/></svg>
+          </div>
+          <div class="min-w-0">
+            <div class="text-lg font-extrabold tracking-tight text-navy leading-none">Tüp<span class="text-accent">&amp;</span><span class="text-sky-600">Su</span></div>
+            <div class="mt-0.5 truncate text-[11px] font-medium text-stone-500">Tüp &amp; su eve sipariş</div>
+          </div>
         </button>
-        <div class="flex items-center gap-1 rounded-full border border-stone-200 bg-stone-50 pl-2 pr-1 py-1 text-xs font-semibold text-navy">
-          <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 shrink-0 text-accent" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-          <select id="headerCitySelect" aria-label="İl Seçin" class="max-w-[92px] sm:max-w-[130px] bg-transparent pr-1 text-xs font-bold text-navy outline-none cursor-pointer"></select>
-          <button type="button" id="headerLocateBtn" title="Konumumdan ilimi bul" aria-label="Konumumdan ilimi bul" class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white text-accent shadow-sm hover:bg-orange-50">
-            <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+
+        <div class="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
+          <button type="button" id="refreshPricesBtn" class="flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-xs font-semibold text-emerald-800 transition hover:bg-emerald-100" title="Güncel fiyatları kontrol et">
+            <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+            <span id="priceDateBadge" class="hidden sm:inline text-[10px] font-bold text-emerald-700">21.12.2026</span>
+          </button>
+          <button type="button" id="headerCartBtn" class="relative flex items-center gap-1.5 rounded-full bg-navy px-3 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-slate-800 sm:px-4">
+            <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            <span class="hidden sm:inline">Sepetim</span>
+            <span id="cartCountBadge" class="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-accent px-1.5 text-[11px] font-bold text-white">0</span>
           </button>
         </div>
-        <button type="button" id="headerCartBtn" class="relative flex items-center gap-2 rounded-full bg-navy px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-slate-800 sm:px-4">
-          <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-          <span class="hidden sm:inline">Sepetim</span>
-          <span id="cartCountBadge" class="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-accent px-1.5 text-[11px] font-bold text-white">0</span>
+      </div>
+
+      <!-- Clean full-width 81-province selector row on mobile -->
+      <div class="mt-2 flex items-center gap-2">
+        <div class="flex min-w-0 flex-1 items-center gap-1.5 rounded-xl border border-stone-200 bg-stone-50 px-2.5 py-1.5 text-xs font-semibold text-navy">
+          <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 shrink-0 text-accent" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          <select id="headerCitySelect" aria-label="İl Seçin" class="min-w-0 flex-1 bg-transparent text-xs font-bold text-navy outline-none cursor-pointer"></select>
+        </div>
+        <button type="button" id="headerLocateBtn" title="Konumumdan ilimi bul" aria-label="Konumumdan ilimi bul" class="inline-flex shrink-0 items-center gap-1 rounded-xl border border-orange-200 bg-orange-50 px-3 py-1.5 text-xs font-bold text-accent transition hover:bg-orange-100">
+          <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+          <span>Konumum</span>
         </button>
       </div>
     </div>
   </header>
 
-  <main class="mx-auto max-w-6xl px-4 py-5 sm:px-6 sm:py-6">
+  <main class="mx-auto w-full max-w-6xl overflow-x-hidden px-3 py-4 sm:px-6 sm:py-6">
 
     <!-- Navigation Tabs (4 clean citizen tabs) -->
     <nav class="flex gap-2 overflow-x-auto pb-1 no-scrollbar" aria-label="Ana Menü">
